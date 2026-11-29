@@ -126,7 +126,11 @@ if __name__ == "__main__":
 
 
 def calculate_drilling_cost(daily_cost, drilling_days):
-    if daily_cost < 0 or drilling_days < 0:
-        raise ValueError("Cost and days cannot be negative.")
-
     return daily_cost * drilling_days
+
+daily_cost = 500000
+drilling_days = 4
+
+total_cost = calculate_drilling_cost(daily_cost, drilling_days)
+
+print("Total Drilling Cost: ₦", total_cost)

@@ -1,0 +1,10 @@
+Project 01: Petroleum Engineering Calculator
+Author: Ibrahim Adnan Aminu
+Discipline: Petroleum Engineering
+Technical tools: Python (standard library), unittest
+Project type: Educational software prototype
+
+Objective: Build a command-line program to demonstrate basic drilling and production calculations.
+Functions: drilled interval, rate of penetration, cumulative production, input validation, and text report generation.
+Assessment evidence to add: personal execution screenshots, test output, GitHub repository link, and a short demonstration.
+Limitations: educational prototype only; not certified operational engineering software.

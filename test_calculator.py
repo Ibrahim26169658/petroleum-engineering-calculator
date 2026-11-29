@@ -1,11 +1,17 @@
 import unittest
 from src.calculator import (
-    WellData, validate_well_data, calculate_drilling_interval,
-    calculate_rop, calculate_total_production, build_report
+    WellData,
+    validate_well_data,
+    calculate_drilling_interval,
+    calculate_rop,
+    calculate_total_production,
+    build_report,
+    calculate_drilling_cost,
 )
 
 
 class TestPetroleumCalculator(unittest.TestCase):
+
     def test_drilling_interval(self):
         self.assertEqual(calculate_drilling_interval(2500, 3000), 500)
 
@@ -40,9 +46,13 @@ class TestPetroleumCalculator(unittest.TestCase):
     def test_report_values(self):
         data = WellData("Taura-1", "DrillDoc Energy", 2500, 3000, 20, 850, 30, 1.25)
         report = build_report(data)
+
         self.assertEqual(report["drilling_interval_m"], 500)
         self.assertEqual(report["rop_m_hr"], 25)
         self.assertEqual(report["total_production_bbl"], 25500)
+
+    def test_drilling_cost(self):
+        self.assertEqual(calculate_drilling_cost(500000, 4), 2_000_000)
 
 
 if __name__ == "__main__":

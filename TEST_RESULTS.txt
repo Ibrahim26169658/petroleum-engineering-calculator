@@ -1,0 +1,4 @@
+Expected test command:
+python -m unittest discover -s tests -v
+
+The project includes 9 unit tests. Run them on your own device and retain your actual output as evidence. Do not describe this expected-results file as proof that you personally ran the tests.

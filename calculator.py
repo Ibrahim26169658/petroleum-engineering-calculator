@@ -123,3 +123,10 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+def calculate_drilling_cost(daily_cost, drilling_days):
+    if daily_cost < 0 or drilling_days < 0:
+        raise ValueError("Cost and days cannot be negative.")
+
+    return daily_cost * drilling_days

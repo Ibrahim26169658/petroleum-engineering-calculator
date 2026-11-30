@@ -1,5 +1,6 @@
 import unittest
-from src.calculator import (
+
+from calculator import (
     WellData,
     validate_well_data,
     calculate_drilling_interval,

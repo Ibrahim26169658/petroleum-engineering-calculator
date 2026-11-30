@@ -36,7 +36,6 @@ Expected outputs: interval = 500 m; ROP = 25 m/hr; cumulative production = 25,50
 ## Limitations and safety
 This is a learning project, not certified operational engineering software. It assumes a constant daily production rate. Mud weight is recorded but is not used for hydraulic or well-control calculations. Validate inputs, units, assumptions, and results with qualified engineering review before any real-world use.
 
-
 ## Project Report
 
-[View or Download the Final Project 01 PDF Report](reports/Project_01_Petroleum_Engineering_Calculator_Report.pdf)
+[View or Download the Final Project 01 PDF Report](Project_01_Petroleum_Engineering_Calculator_Report.pdf)

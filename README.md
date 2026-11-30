@@ -2,23 +2,23 @@
 
 **Author:** Ibrahim Adnan Aminu  
 **Field:** Petroleum Engineering + Python  
-**Status:** Educational prototype
-
+**Status:** Educational 
 ## Features
 - Calculates drilled interval (final depth - initial depth).
 - Calculates rate of penetration (drilled interval / drilling time).
 - Calculates cumulative production (daily production x number of days).
+- - Calculates estimated drilling cost using daily cost × drilling days.
 - Validates important inputs and produces a text report.
 
 ## Run
 From this project folder:
 ```bash
-python -m src.calculator
+python calculator.py
 ```
 
 ## Run tests
 ```bash
-python -m unittest discover -s tests -v
+python -m unittest test_calculator -v
 ```
 
 ## Sample input

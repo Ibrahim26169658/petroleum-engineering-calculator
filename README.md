@@ -2,7 +2,7 @@
 
 **Author:** Ibrahim Adnan Aminu  
 **Field:** Petroleum Engineering + Python  
-**Status:** Educational 
+**Status:** Completed learning project (v1.0)
 ## Features
 - Calculates drilled interval (final depth - initial depth).
 - Calculates rate of penetration (drilled interval / drilling time).

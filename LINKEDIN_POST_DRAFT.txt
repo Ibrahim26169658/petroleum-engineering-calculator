@@ -1,9 +1,0 @@
-I’m building practical skills at the intersection of Petroleum Engineering and Python development.
-
-Project 01: Petroleum Engineering Calculator
-
-This educational Python project calculates drilled interval, rate of penetration (ROP), and cumulative production. It includes input validation, reusable functions, a command-line interface, and automated unit tests.
-
-The project is a learning prototype, not certified engineering software. I’m continuing to test, understand, and improve it as part of my development toward energy technology and AI engineering.
-
-#PetroleumEngineering #Python #EnergyTechnology #EngineeringProjects

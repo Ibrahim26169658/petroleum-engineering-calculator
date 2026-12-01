@@ -1,4 +1,21 @@
-Expected test command:
-python -m unittest discover -s tests -v
+Test run: Google Colab, 1 December 2026
+Run by: Ibrahim Adnan Aminu
+Command: python -m unittest test_calculator -v
 
-The project includes 9 unit tests. Run them on your own device and retain your actual output as evidence. Do not describe this expected-results file as proof that you personally ran the tests.
+test_drilling_cost ... ok
+test_drilling_interval ... ok
+test_empty_well_name_rejected ... ok
+test_negative_cost_rejected ... ok
+test_negative_days_rejected ... ok
+test_negative_drilling_time_rejected ... ok
+test_negative_production_rejected ... ok
+test_report_values ... ok
+test_reversed_depths_rejected ... ok
+test_rop ... ok
+test_total_production ... ok
+test_zero_drilling_time_rejected ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK

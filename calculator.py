@@ -55,6 +55,12 @@ def calculate_total_production(daily_rate_bbl: float, days: int) -> float:
     return daily_rate_bbl * days
 
 
+def calculate_drilling_cost(daily_cost: float, drilling_days: float) -> float:
+    if daily_cost < 0 or drilling_days < 0:
+        raise ValueError("Daily cost and drilling days cannot be negative.")
+    return daily_cost * drilling_days
+
+
 def build_report(data: WellData) -> dict:
     validate_well_data(data)
     interval = calculate_drilling_interval(data.initial_depth_m, data.final_depth_m)
@@ -123,14 +129,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
-
-def calculate_drilling_cost(daily_cost, drilling_days):
-    return daily_cost * drilling_days
-
-daily_cost = 500000
-drilling_days = 4
-
-total_cost = calculate_drilling_cost(daily_cost, drilling_days)
-
-print("Total Drilling Cost: ₦", total_cost)
+    

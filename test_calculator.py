@@ -55,6 +55,13 @@ class TestPetroleumCalculator(unittest.TestCase):
     def test_drilling_cost(self):
         self.assertEqual(calculate_drilling_cost(500000, 4), 2_000_000)
 
+    def test_negative_cost_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_drilling_cost(-500000, 4)
+
+    def test_negative_days_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_drilling_cost(500000, -2)
 
 if __name__ == "__main__":
     unittest.main()

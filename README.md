@@ -8,7 +8,7 @@
 - Calculates rate of penetration (drilled interval / drilling time).
 - Calculates cumulative production (daily production x number of days).
  - Calculates estimated drilling cost using daily cost × drilling days.
-- Validates important inputs and produces a text report.
+  - Includes a validated drilling cost function (daily cost x drilling days); it is not yet part of the interactive report.
 
 ## Run
 From this project folder:

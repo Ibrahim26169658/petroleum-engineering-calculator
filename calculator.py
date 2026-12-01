@@ -1,8 +1,11 @@
+
 """Educational Petroleum Engineering Calculator.
 
 This program demonstrates basic drilling and production calculations.
 It is an educational prototype, not certified operational engineering software.
 """
+
+import math
 from dataclasses import dataclass
 
 
@@ -16,56 +19,125 @@ class WellData:
     daily_production_bbl: float
     production_days: int
     mud_weight_g_cm3: float
+    daily_drilling_cost: float = 0.0
+    drilling_days: float = 0.0
+
+
+def validate_finite(*values: float) -> None:
+    """Reject non-numeric, NaN and infinite values."""
+    for value in values:
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError("All numerical inputs must be valid numbers.")
+        if not math.isfinite(value):
+            raise ValueError("NaN and infinity are not allowed.")
 
 
 def validate_well_data(data: WellData) -> None:
     if not data.well_name.strip():
         raise ValueError("Well name cannot be empty.")
+
     if not data.operator.strip():
         raise ValueError("Operator cannot be empty.")
+
+    validate_finite(
+        data.initial_depth_m,
+        data.final_depth_m,
+        data.drilling_time_hr,
+        data.daily_production_bbl,
+        data.production_days,
+        data.mud_weight_g_cm3,
+        data.daily_drilling_cost,
+        data.drilling_days,
+    )
+
     if data.initial_depth_m < 0:
         raise ValueError("Initial depth cannot be negative.")
+
     if data.final_depth_m <= data.initial_depth_m:
         raise ValueError("Final depth must be greater than initial depth.")
+
     if data.drilling_time_hr <= 0:
         raise ValueError("Drilling time must be greater than zero.")
+
     if data.daily_production_bbl < 0:
         raise ValueError("Daily production cannot be negative.")
+
+    if not isinstance(data.production_days, int) or isinstance(data.production_days, bool):
+        raise ValueError("Production days must be a whole number.")
+
     if data.production_days < 0:
         raise ValueError("Production days cannot be negative.")
+
     if data.mud_weight_g_cm3 <= 0:
         raise ValueError("Mud weight must be greater than zero.")
 
+    if data.daily_drilling_cost < 0:
+        raise ValueError("Daily drilling cost cannot be negative.")
 
-def calculate_drilling_interval(initial_depth_m: float, final_depth_m: float) -> float:
+    if data.drilling_days < 0:
+        raise ValueError("Drilling days cannot be negative.")
+
+
+def calculate_drilling_interval(
+    initial_depth_m: float, final_depth_m: float
+) -> float:
+    validate_finite(initial_depth_m, final_depth_m)
+
     if initial_depth_m < 0 or final_depth_m <= initial_depth_m:
         raise ValueError("Check the entered depths.")
+
     return final_depth_m - initial_depth_m
 
 
 def calculate_rop(interval_m: float, drilling_time_hr: float) -> float:
+    validate_finite(interval_m, drilling_time_hr)
+
     if interval_m < 0 or drilling_time_hr <= 0:
         raise ValueError("Interval must be non-negative and time must be positive.")
+
     return interval_m / drilling_time_hr
 
 
 def calculate_total_production(daily_rate_bbl: float, days: int) -> float:
+    validate_finite(daily_rate_bbl, days)
+
     if daily_rate_bbl < 0 or days < 0:
         raise ValueError("Production rate and days cannot be negative.")
+
+    if not isinstance(days, int) or isinstance(days, bool):
+        raise ValueError("Production days must be a whole number.")
+
     return daily_rate_bbl * days
 
 
-def calculate_drilling_cost(daily_cost: float, drilling_days: float) -> float:
+def calculate_drilling_cost(
+    daily_cost: float, drilling_days: float
+) -> float:
+    validate_finite(daily_cost, drilling_days)
+
     if daily_cost < 0 or drilling_days < 0:
         raise ValueError("Daily cost and drilling days cannot be negative.")
+
     return daily_cost * drilling_days
 
 
 def build_report(data: WellData) -> dict:
     validate_well_data(data)
-    interval = calculate_drilling_interval(data.initial_depth_m, data.final_depth_m)
+
+    interval = calculate_drilling_interval(
+        data.initial_depth_m, data.final_depth_m
+    )
+
     rop = calculate_rop(interval, data.drilling_time_hr)
-    total = calculate_total_production(data.daily_production_bbl, data.production_days)
+
+    total = calculate_total_production(
+        data.daily_production_bbl, data.production_days
+    )
+
+    drilling_cost = calculate_drilling_cost(
+        data.daily_drilling_cost, data.drilling_days
+    )
+
     return {
         "well_name": data.well_name,
         "operator": data.operator,
@@ -73,6 +145,7 @@ def build_report(data: WellData) -> dict:
         "rop_m_hr": rop,
         "total_production_bbl": total,
         "mud_weight_g_cm3": data.mud_weight_g_cm3,
+        "drilling_cost": drilling_cost,
     }
 
 
@@ -86,6 +159,7 @@ def format_report(report: dict) -> str:
         f"Rate of penetration (ROP): {report['rop_m_hr']:.2f} m/hr\n"
         f"Total production: {report['total_production_bbl']:.2f} bbl\n"
         f"Mud weight recorded: {report['mud_weight_g_cm3']:.2f} g/cm3\n"
+        f"Total drilling cost: {report['drilling_cost']:,.2f}\n"
         "========================================\n"
         "Educational calculations only; verify all engineering data independently.\n"
     )
@@ -94,23 +168,25 @@ def format_report(report: dict) -> str:
 def get_float(prompt: str) -> float:
     while True:
         try:
-            return float(input(prompt))
-        except ValueError:
-            print("Please enter a valid number.")
+            value = float(input(prompt))
+            validate_finite(value)
+            return value
+        except ValueError as exc:
+            print(f"Invalid input: {exc}")
 
 
 def get_int(prompt: str) -> int:
     while True:
         try:
-            value = int(input(prompt))
-            return value
+            return int(input(prompt))
         except ValueError:
-            print("Please enter a whole number.")
+            print("Please enter a valid whole number.")
 
 
 def main() -> None:
     print("PETROLEUM ENGINEERING CALCULATOR")
     print("--------------------------------")
+
     data = WellData(
         well_name=input("Well name: ").strip(),
         operator=input("Operator: ").strip(),
@@ -120,7 +196,10 @@ def main() -> None:
         daily_production_bbl=get_float("Daily production (bbl/day): "),
         production_days=get_int("Production days: "),
         mud_weight_g_cm3=get_float("Mud weight (g/cm3): "),
+        daily_drilling_cost=get_float("Daily drilling cost: "),
+        drilling_days=get_float("Drilling days: "),
     )
+
     try:
         print(format_report(build_report(data)))
     except ValueError as exc:
@@ -129,4 +208,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
     

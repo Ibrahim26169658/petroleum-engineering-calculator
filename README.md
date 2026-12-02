@@ -7,8 +7,8 @@
 - Calculates drilled interval (final depth - initial depth).
 - Calculates rate of penetration (drilled interval / drilling time).
 - Calculates cumulative production (daily production x number of days).
- - Calculates estimated drilling cost using daily cost × drilling days.
-  - Includes a validated drilling cost function (daily cost x drilling days); it is not yet part of the interactive report.
+- Calculates estimated drilling cost using daily cost × drilling days.
+- Drilling cost is fully integrated into the interactive report.
 
 ## Run
 From this project folder:
@@ -45,7 +45,7 @@ This is a learning project, not certified operational engineering software. It a
 ### 1. Taura-1 calculation report
 ![Taura-1 calculation report](screenshots/415b2a6d-0ddf-4074-b294-d3b0909fb243.jpeg)
 
-### 2. Automated tests: 12 passed
+### 2. Automated tests: 21 passed
 ![12 unit tests passing](screenshots/85488d21-c6fd-4758-b597-4484ef13d6ee.jpeg)
 
 ### 3. Input validation

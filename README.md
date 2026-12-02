@@ -54,3 +54,25 @@ This is a learning project, not certified operational engineering software. It a
 When drilling days are negative, the program raises a ValueError with the message: `Daily cost and drilling days cannot be negative.`
 
 All screenshots were taken in Google Colab.
+
+
+## Automated Testing
+
+The Petroleum Engineering Calculator uses Python's unittest framework.
+
+### Test Results
+
+| Metric | Result |
+|---|---:|
+| Total Tests | 21 |
+| Passed | 21 |
+| Failed | 0 |
+| Errors | 0 |
+
+**Status: ALL 21 AUTOMATED TESTS PASSED.**
+
+### Run Tests
+
+```bash
+python -m unittest -v test_calculator
+```

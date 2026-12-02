@@ -1,21 +1,46 @@
-Test run: Google Colab, 1 December 2026
-Run by: Ibrahim Adnan Aminu
-Command: python -m unittest test_calculator -v
 
-test_drilling_cost ... ok
-test_drilling_interval ... ok
-test_empty_well_name_rejected ... ok
-test_negative_cost_rejected ... ok
-test_negative_days_rejected ... ok
-test_negative_drilling_time_rejected ... ok
-test_negative_production_rejected ... ok
-test_report_values ... ok
-test_reversed_depths_rejected ... ok
-test_rop ... ok
-test_total_production ... ok
-test_zero_drilling_time_rejected ... ok
+PROJECT 01: PETROLEUM ENGINEERING CALCULATOR
+AUTOMATED TEST RESULTS
 
-----------------------------------------------------------------------
-Ran 12 tests in 0.001s
+Project: Petroleum Engineering Calculator
+Language: Python
+Testing Framework: unittest
+
+TEST SUMMARY
+------------
+Total Tests: 21
+Passed: 21
+Failed: 0
+Errors: 0
+
+TESTED FUNCTIONALITIES
+----------------------
+1. Drilling interval calculation
+2. Rate of Penetration (ROP)
+3. Total production calculation
+4. Drilling cost calculation
+5. Input validation
+6. Empty well name rejection
+7. Invalid operator rejection
+8. Negative value rejection
+9. Zero drilling time rejection
+10. NaN value rejection
+11. Positive and negative infinity rejection
+12. Drilling cost report integration
+
+TEST EXECUTION
+--------------
+Command:
+python -m unittest -v test_calculator
+
+Result:
+Ran 21 tests in 0.001s
 
 OK
+
+FINAL STATUS
+------------
+ALL 21 AUTOMATED TESTS PASSED.
+
+Project 01: Petroleum Engineering Calculator
+

@@ -1,4 +1,3 @@
- 
 """Educational Petroleum Engineering Calculator.
 
 This program demonstrates basic drilling and production calculations.
@@ -7,6 +6,9 @@ It is an educational prototype, not certified operational engineering software.
 
 import math
 from dataclasses import dataclass
+
+# P (bar) = 0.0981 × MW (g/cm³) × TVD (m)
+HYDROSTATIC_PRESSURE_FACTOR = 0.0981
 
 
 @dataclass
@@ -19,6 +21,7 @@ class WellData:
     daily_production_bbl: float
     production_days: int
     mud_weight_g_cm3: float
+    tvd_m: float
     daily_drilling_cost: float = 0.0
     drilling_days: float = 0.0
 
@@ -46,6 +49,7 @@ def validate_well_data(data: WellData) -> None:
         data.daily_production_bbl,
         data.production_days,
         data.mud_weight_g_cm3,
+        data.tvd_m,
         data.daily_drilling_cost,
         data.drilling_days,
     )
@@ -70,6 +74,14 @@ def validate_well_data(data: WellData) -> None:
 
     if data.mud_weight_g_cm3 <= 0:
         raise ValueError("Mud weight must be greater than zero.")
+
+    if data.tvd_m < 0:
+        raise ValueError("True vertical depth (TVD) cannot be negative.")
+
+    if data.tvd_m > data.final_depth_m:
+        raise ValueError(
+            "True vertical depth (TVD) cannot exceed final measured depth."
+        )
 
     if data.daily_drilling_cost < 0:
         raise ValueError("Daily drilling cost cannot be negative.")
@@ -119,17 +131,25 @@ def calculate_drilling_cost(
         raise ValueError("Daily cost and drilling days cannot be negative.")
 
     return daily_cost * drilling_days
-    
-def calculate_hydrostatic_pressure(mud_weight_g_cm3: float, depth_m: float) -> float:
-    """Calculate hydrostatic pressure in bar."""
-    validate_finite(mud_weight_g_cm3, depth_m)
+
+
+def calculate_hydrostatic_pressure(mud_weight_g_cm3: float, tvd_m: float) -> float:
+    """Return hydrostatic pressure in bar.
+
+    P = 0.0981 × MW × TVD
+
+    MW is mud weight in g/cm³. TVD is true vertical depth in metres.
+    Measured depth is not a substitute for TVD in a deviated well.
+    """
+    validate_finite(mud_weight_g_cm3, tvd_m)
 
     if mud_weight_g_cm3 <= 0:
         raise ValueError("Mud weight must be greater than zero.")
-    if depth_m < 0:
-        raise ValueError("Depth cannot be negative.")
+    if tvd_m < 0:
+        raise ValueError("True vertical depth (TVD) cannot be negative.")
 
-    return mud_weight_g_cm3 * 0.0981 * depth_m
+    return HYDROSTATIC_PRESSURE_FACTOR * mud_weight_g_cm3 * tvd_m
+
 
 def build_report(data: WellData) -> dict:
     validate_well_data(data)
@@ -148,12 +168,8 @@ def build_report(data: WellData) -> dict:
         data.daily_drilling_cost, data.drilling_days
     )
 
-        drilling_cost = calculate_drilling_cost(
-        data.daily_drilling_cost, data.drilling_days
-    )
-
     hydrostatic_pressure = calculate_hydrostatic_pressure(
-        data.mud_weight_g_cm3, data.final_depth_m
+        data.mud_weight_g_cm3, data.tvd_m
     )
 
     return {
@@ -163,6 +179,7 @@ def build_report(data: WellData) -> dict:
         "rop_m_hr": rop,
         "total_production_bbl": total,
         "mud_weight_g_cm3": data.mud_weight_g_cm3,
+        "true_vertical_depth_m": data.tvd_m,
         "hydrostatic_pressure_bar": hydrostatic_pressure,
         "drilling_cost": drilling_cost,
     }
@@ -176,8 +193,9 @@ def format_report(report: dict) -> str:
         f"Operator: {report['operator']}\n"
         f"Drilling interval: {report['drilling_interval_m']:.2f} m\n"
         f"Rate of penetration (ROP): {report['rop_m_hr']:.2f} m/hr\n"
-                f"Total production: {report['total_production_bbl']:.2f} bbl\n"
+        f"Total production: {report['total_production_bbl']:.2f} bbl\n"
         f"Mud weight: {report['mud_weight_g_cm3']:.2f} g/cm³\n"
+        f"True vertical depth (TVD): {report['true_vertical_depth_m']:.2f} m\n"
         f"Hydrostatic pressure: {report['hydrostatic_pressure_bar']:.2f} bar\n"
         f"Total drilling cost: {report['drilling_cost']:,.2f}\n"
         "========================================\n"
@@ -210,12 +228,13 @@ def main() -> None:
     data = WellData(
         well_name=input("Well name: ").strip(),
         operator=input("Operator: ").strip(),
-        initial_depth_m=get_float("Initial depth (m): "),
-        final_depth_m=get_float("Final depth (m): "),
+        initial_depth_m=get_float("Initial measured depth (m): "),
+        final_depth_m=get_float("Final measured depth (m): "),
         drilling_time_hr=get_float("Drilling time (hours): "),
         daily_production_bbl=get_float("Daily production (bbl/day): "),
         production_days=get_int("Production days: "),
         mud_weight_g_cm3=get_float("Mud weight (g/cm3): "),
+        tvd_m=get_float("True vertical depth, TVD (m): "),
         daily_drilling_cost=get_float("Daily drilling cost: "),
         drilling_days=get_float("Drilling days: "),
     )
@@ -228,5 +247,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
-    

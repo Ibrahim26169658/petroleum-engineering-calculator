@@ -117,8 +117,20 @@ class TestPetroleumCalculator(unittest.TestCase):
 
         self.assertIn("2,000,000.00", formatted)
         self.assertIn("Total drilling cost", formatted)
+    def test_hydrostatic_pressure(self):
+        # 1.25 g/cm³ × 0.0981 × 3000 m = 367.875 bar
+        pressure = calculate_hydrostatic_pressure(1.25, 3000)
+        self.assertAlmostEqual(pressure, 367.875, places=3)
 
+    def test_hydrostatic_pressure_zero_mud_weight_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_hydrostatic_pressure(0, 3000)
+
+    def test_hydrostatic_pressure_in_report(self):
+        report = build_report(self.make_well())
+        self.assertAlmostEqual(report["hydrostatic_pressure_bar"], 367.875, places=3)
 
 if __name__ == "__main__":
     unittest.main()
+    
 

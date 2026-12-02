@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "petroleum-engineering-calculator"
+version = "1.0.0"
+description = "Educational Petroleum Engineering Calculator"
+authors = [
+    {name = "Ibrahim Adnan Aminu"}
+]
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Education",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.scripts]
+petroleum-calculator = "calculator:main"
+
+[tool.setuptools]
+py-modules = ["calculator"]

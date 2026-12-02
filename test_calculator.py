@@ -1,4 +1,3 @@
-
 import unittest
 import math
 
@@ -9,6 +8,7 @@ from calculator import (
     calculate_rop,
     calculate_total_production,
     calculate_drilling_cost,
+    calculate_hydrostatic_pressure,
     build_report,
     format_report,
 )
@@ -26,6 +26,7 @@ class TestPetroleumCalculator(unittest.TestCase):
             "daily_production_bbl": 850,
             "production_days": 30,
             "mud_weight_g_cm3": 1.25,
+            "tvd_m": 3000,
             "daily_drilling_cost": 500000,
             "drilling_days": 4,
         }
@@ -117,8 +118,9 @@ class TestPetroleumCalculator(unittest.TestCase):
 
         self.assertIn("2,000,000.00", formatted)
         self.assertIn("Total drilling cost", formatted)
+
     def test_hydrostatic_pressure(self):
-        # 1.25 g/cm³ × 0.0981 × 3000 m = 367.875 bar
+        # P = 0.0981 × 1.25 g/cm³ × 3000 m TVD = 367.875 bar
         pressure = calculate_hydrostatic_pressure(1.25, 3000)
         self.assertAlmostEqual(pressure, 367.875, places=3)
 
@@ -129,6 +131,133 @@ class TestPetroleumCalculator(unittest.TestCase):
     def test_hydrostatic_pressure_in_report(self):
         report = build_report(self.make_well())
         self.assertAlmostEqual(report["hydrostatic_pressure_bar"], 367.875, places=3)
+
+    def test_invalid_string_input_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_drilling_interval("2500", 3000)
+
+    def test_none_input_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_rop(None, 20)
+
+    def test_bool_interval_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_drilling_interval(True, 3000)
+
+    def test_bool_drilling_time_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_rop(500, False)
+
+    def test_bool_production_days_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_total_production(850, True)
+
+    def test_bool_drilling_cost_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_drilling_cost(True, 4)
+
+    def test_bool_drilling_days_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_drilling_cost(500000, False)
+
+    def test_bool_mud_weight_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_hydrostatic_pressure(True, 3000)
+
+    def test_bool_tvd_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_hydrostatic_pressure(1.25, False)
+
+    def test_nan_mud_weight_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_hydrostatic_pressure(math.nan, 3000)
+
+    def test_positive_infinity_mud_weight_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_hydrostatic_pressure(math.inf, 3000)
+
+    def test_negative_infinity_mud_weight_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_hydrostatic_pressure(-math.inf, 3000)
+
+    def test_nan_tvd_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_hydrostatic_pressure(1.25, math.nan)
+
+    def test_positive_infinity_tvd_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_hydrostatic_pressure(1.25, math.inf)
+
+    def test_negative_infinity_tvd_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_hydrostatic_pressure(1.25, -math.inf)
+
+    def test_negative_tvd_rejected(self):
+        with self.assertRaisesRegex(ValueError, "True vertical depth"):
+            calculate_hydrostatic_pressure(1.25, -1)
+
+    def test_negative_mud_weight_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Mud weight"):
+            calculate_hydrostatic_pressure(-1.25, 3000)
+
+    def test_zero_tvd_is_zero_pressure(self):
+        self.assertEqual(calculate_hydrostatic_pressure(1.25, 0), 0.0)
+
+    def test_deviated_well_uses_tvd_not_measured_depth(self):
+        # Measured depth is 3000 m. TVD is 2400 m. These must not be treated as equal.
+        # P = 0.0981 × 1.25 × 2400 = 294.3 bar.
+        # Substituting measured depth would incorrectly return 367.875 bar.
+        well = self.make_well(tvd_m=2400)
+        report = build_report(well)
+        expected = 0.0981 * 1.25 * 2400
+
+        self.assertAlmostEqual(report["hydrostatic_pressure_bar"], expected, places=6)
+        self.assertAlmostEqual(report["hydrostatic_pressure_bar"], 294.3, places=3)
+        self.assertEqual(report["true_vertical_depth_m"], 2400)
+        self.assertNotAlmostEqual(
+            report["hydrostatic_pressure_bar"], 367.875, places=3
+        )
+
+    def test_tvd_exceeding_measured_depth_rejected(self):
+        with self.assertRaisesRegex(ValueError, "cannot exceed final measured depth"):
+            validate_well_data(self.make_well(final_depth_m=3000, tvd_m=3000.1))
+
+    def test_negative_tvd_in_well_data_rejected(self):
+        with self.assertRaisesRegex(ValueError, "True vertical depth"):
+            validate_well_data(self.make_well(tvd_m=-5))
+
+    def test_invalid_mud_weight_in_well_data_rejected(self):
+        with self.assertRaises(ValueError):
+            validate_well_data(self.make_well(mud_weight_g_cm3=0))
+        with self.assertRaises(ValueError):
+            validate_well_data(self.make_well(mud_weight_g_cm3=-0.5))
+        with self.assertRaises(ValueError):
+            validate_well_data(self.make_well(mud_weight_g_cm3=math.nan))
+        with self.assertRaises(ValueError):
+            validate_well_data(self.make_well(mud_weight_g_cm3=math.inf))
+        with self.assertRaises(ValueError):
+            validate_well_data(self.make_well(mud_weight_g_cm3=True))
+
+    def test_non_numeric_well_inputs_rejected(self):
+        with self.assertRaises(ValueError):
+            validate_well_data(self.make_well(tvd_m="2400"))
+        with self.assertRaises(ValueError):
+            validate_well_data(self.make_well(mud_weight_g_cm3=None))
+        with self.assertRaises(ValueError):
+            validate_well_data(self.make_well(initial_depth_m="2500"))
+        with self.assertRaises(ValueError):
+            calculate_total_production("850", 30)
+
+    def test_report_includes_tvd_label_and_units(self):
+        report = build_report(self.make_well(tvd_m=2400))
+        formatted = format_report(report)
+        pressure = report["hydrostatic_pressure_bar"]
+
+        self.assertIn("True vertical depth (TVD): 2400.00 m", formatted)
+        self.assertIn(f"Hydrostatic pressure: {pressure:.2f} bar", formatted)
+        self.assertIn("g/cm³", formatted)
+        self.assertAlmostEqual(pressure, 294.3, places=3)
+
 
 if __name__ == "__main__":
     unittest.main()

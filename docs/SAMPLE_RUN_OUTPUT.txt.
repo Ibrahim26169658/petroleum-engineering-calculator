@@ -5,6 +5,9 @@ Operator: DrillDoc Energy
 Drilling interval: 500.00 m
 Rate of penetration (ROP): 25.00 m/hr
 Total production: 25500.00 bbl
-Mud weight recorded: 1.25 g/cm3
+Mud weight: 1.25 g/cm³
+True vertical depth (TVD): 2400.00 m
+Hydrostatic pressure: 294.30 bar
+Total drilling cost: 2,000,000.00
 ========================================
 Educational calculations only; verify all engineering data independently.

@@ -1,4 +1,4 @@
-
+ 
 """Educational Petroleum Engineering Calculator.
 
 This program demonstrates basic drilling and production calculations.
@@ -119,7 +119,17 @@ def calculate_drilling_cost(
         raise ValueError("Daily cost and drilling days cannot be negative.")
 
     return daily_cost * drilling_days
+    
+def calculate_hydrostatic_pressure(mud_weight_g_cm3: float, depth_m: float) -> float:
+    """Calculate hydrostatic pressure in bar."""
+    validate_finite(mud_weight_g_cm3, depth_m)
 
+    if mud_weight_g_cm3 <= 0:
+        raise ValueError("Mud weight must be greater than zero.")
+    if depth_m < 0:
+        raise ValueError("Depth cannot be negative.")
+
+    return mud_weight_g_cm3 * 0.0981 * depth_m
 
 def build_report(data: WellData) -> dict:
     validate_well_data(data)
@@ -138,6 +148,14 @@ def build_report(data: WellData) -> dict:
         data.daily_drilling_cost, data.drilling_days
     )
 
+        drilling_cost = calculate_drilling_cost(
+        data.daily_drilling_cost, data.drilling_days
+    )
+
+    hydrostatic_pressure = calculate_hydrostatic_pressure(
+        data.mud_weight_g_cm3, data.final_depth_m
+    )
+
     return {
         "well_name": data.well_name,
         "operator": data.operator,
@@ -145,6 +163,7 @@ def build_report(data: WellData) -> dict:
         "rop_m_hr": rop,
         "total_production_bbl": total,
         "mud_weight_g_cm3": data.mud_weight_g_cm3,
+        "hydrostatic_pressure_bar": hydrostatic_pressure,
         "drilling_cost": drilling_cost,
     }
 
@@ -157,8 +176,9 @@ def format_report(report: dict) -> str:
         f"Operator: {report['operator']}\n"
         f"Drilling interval: {report['drilling_interval_m']:.2f} m\n"
         f"Rate of penetration (ROP): {report['rop_m_hr']:.2f} m/hr\n"
-        f"Total production: {report['total_production_bbl']:.2f} bbl\n"
-        f"Mud weight recorded: {report['mud_weight_g_cm3']:.2f} g/cm3\n"
+                f"Total production: {report['total_production_bbl']:.2f} bbl\n"
+        f"Mud weight: {report['mud_weight_g_cm3']:.2f} g/cm³\n"
+        f"Hydrostatic pressure: {report['hydrostatic_pressure_bar']:.2f} bar\n"
         f"Total drilling cost: {report['drilling_cost']:,.2f}\n"
         "========================================\n"
         "Educational calculations only; verify all engineering data independently.\n"

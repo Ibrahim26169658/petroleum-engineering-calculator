@@ -1,4 +1,3 @@
-
 PROJECT 01: PETROLEUM ENGINEERING CALCULATOR
 AUTOMATED TEST RESULTS
 
@@ -8,8 +7,8 @@ Testing Framework: unittest
 
 TEST SUMMARY
 ------------
-Total Tests: 21
-Passed: 21
+Total Tests: 48
+Passed: 48
 Failed: 0
 Errors: 0
 
@@ -19,14 +18,14 @@ TESTED FUNCTIONALITIES
 2. Rate of Penetration (ROP)
 3. Total production calculation
 4. Drilling cost calculation
-5. Input validation
-6. Empty well name rejection
-7. Invalid operator rejection
-8. Negative value rejection
-9. Zero drilling time rejection
-10. NaN value rejection
-11. Positive and negative infinity rejection
-12. Drilling cost report integration
+5. Hydrostatic pressure from mud weight and true vertical depth
+6. Deviated well: TVD is not replaced by measured depth
+7. Input validation and report integration
+8. Empty well name and invalid operator rejection
+9. Invalid numerical inputs, including text and None
+10. Boolean rejection
+11. NaN, positive infinity, and negative infinity rejection
+12. Invalid mud weight and invalid TVD rejection
 
 TEST EXECUTION
 --------------
@@ -34,13 +33,12 @@ Command:
 python -m unittest -v test_calculator
 
 Result:
-Ran 21 tests in 0.001s
+Ran 48 tests in 0.004s
 
 OK
 
 FINAL STATUS
 ------------
-ALL 21 AUTOMATED TESTS PASSED.
+ALL 48 AUTOMATED TESTS PASSED.
 
 Project 01: Petroleum Engineering Calculator
-

@@ -1,17 +1,20 @@
-# Project 01: Petroleum Engineering Calculator
+Project 01: Petroleum Engineering Calculator
 
 Author: Ibrahim Adnan Aminu
 Institution: Bayero University Kano (BUK)
 Department: Petroleum Engineering
 Programming Language: Python
+Version: 1.0.0
 
-## Project Overview
+1. Project Overview
 
-The Petroleum Engineering Calculator is a Python application developed to perform basic petroleum engineering calculations accurately and efficiently.
+The Petroleum Engineering Calculator is an educational Python application designed to perform selected drilling and production engineering calculations.
 
-It is designed as an educational engineering tool for students and beginners learning Python programming and petroleum engineering applications.
+The application demonstrates how programming can support basic petroleum engineering computations through structured functions, input validation, error handling, automated testing, and engineering reports.
 
-## Features
+It is intended for petroleum engineering students, beginners in Python programming, and educational demonstrations.
+
+2. Features
 
 * Drilling interval calculation
 * Rate of Penetration (ROP) calculation
@@ -19,91 +22,133 @@ It is designed as an educational engineering tool for students and beginners lea
 * Drilling cost estimation
 * Hydrostatic pressure calculation
 * Input validation and error handling
+* Protection against non-finite and out-of-range calculation results
 * Structured engineering reports
-* Command-line interface
+* Interactive command-line interface
+* Automated unit testing
 
-## Engineering Formulas
+3. Engineering Formulas
 
-1. Drilling Interval
+3.1 Drilling Interval
 
-Drilling Interval = Final Measured Depth − Initial Measured Depth
+Drilling Interval (m) = Final Measured Depth (m) − Initial Measured Depth (m)
 
-2. Rate of Penetration
+3.2 Rate of Penetration (ROP)
 
-ROP = Drilling Interval / Drilling Time
+ROP (m/hr) = Drilling Interval (m) / Drilling Time (hr)
 
-3. Total Production
+3.3 Total Production
 
-Total Production = Daily Production Rate × Production Days
+Total Production (bbl) = Daily Production Rate (bbl/day) × Production Days (days)
 
-4. Drilling Cost
+3.4 Drilling Cost
 
 Total Drilling Cost = Daily Drilling Cost × Drilling Days
 
-5. Hydrostatic Pressure
+3.5 Hydrostatic Pressure
 
 Hydrostatic Pressure (bar) = 0.0981 × Mud Weight (g/cm³) × TVD (m)
 
-Hydrostatic pressure uses True Vertical Depth (TVD), not Measured Depth (MD).
+Important: Hydrostatic pressure is calculated using True Vertical Depth (TVD), not Measured Depth (MD). This distinction is particularly important for deviated wells.
 
-## Sample Calculation
+4. Sample Calculation
 
 Example well: Taura-1
 
-* Drilling interval: 500 m
-* Rate of penetration: 25 m/hr
-* Total production: 25,500 bbl
-* Hydrostatic pressure: 294.30 bar
-* Total drilling cost: NGN 2,000,000.00
+Parameter	Result
+Drilling interval	500 m
+Rate of penetration	25 m/hr
+Total production	25,500 bbl
+Hydrostatic pressure	294.30 bar
+Total drilling cost	NGN 2,000,000.00
 
-## Input Validation
+These are illustrative results based on the sample input data.
 
-The application checks user inputs and rejects invalid values, including negative measurements, invalid depths, zero drilling time, non-finite numbers and incorrect data types.
+5. Input Validation and Error Handling
 
-## Testing
+The application validates input data before performing calculations.
 
-The project includes automated unit tests using Python’s unittest framework.
+It handles:
 
-Latest recorded test results:
+* Empty or invalid well and operator names
+* Negative measurements and costs
+* Invalid depth relationships
+* Zero drilling time
+* Incorrect numerical data types
+* NaN and infinite values
+* Extremely large numerical inputs
+* Invalid currency-code formats
 
-* Total tests: 61
-* Passed: 61
-* Failed: 0
-* Errors: 0
+Calculation results are also checked to prevent non-finite numerical outputs.
 
-Run the tests using:
+6. Testing and Quality Assurance
+
+The project includes automated unit tests implemented with Python’s unittest framework.
+
+Latest verified test results:
+
+Test metric	Result
+Total tests	66
+Passed	66
+Failed	0
+Errors	0
+
+Ruff code-quality checks also passed.
+
+Run the test suite:
 
 python -m unittest -v
 
-## Installation and Usage
+Run the code-quality check:
 
-Requirement: Python 3.8 or later.
+ruff check calculator.py test_calculator.py
 
-Clone the repository:
+7. Installation and Usage
+
+Requirements: Python 3.8 or later.
+
+Clone the repository
 
 git clone https://github.com/Ibrahim26169658/petroleum-engineering-calculator.git
 cd petroleum-engineering-calculator
 
-Run the calculator:
+Install the package
+
+python -m pip install .
+
+Launch the installed application
+
+petroleum-calculator
+
+Alternatively, run the application directly:
 
 python calculator.py
 
-Run tests:
+Build distribution packages
 
-python -m unittest -v
+Install the build tool:
 
+python -m pip install build
 
-## Technologies Used
+Build the source distribution and wheel:
+
+python -m build
+
+The generated distribution packages are placed in the dist/ directory.
+
+8. Technologies Used
 
 * Python
-* unittest
-* GitHub
+* Python unittest
+* Ruff
+* Git and GitHub
 * Google Colab
+* Python packaging tools (build and setuptools)
 
-The project uses Python’s standard library and requires no external dependencies.
+The application uses Python’s standard library at runtime and does not require external runtime dependencies.
 
-## Project Structure
-```text
+9. Project Structure
+
 petroleum-engineering-calculator/
 ├── calculator.py
 ├── test_calculator.py
@@ -111,17 +156,26 @@ petroleum-engineering-calculator/
 ├── TEST_RESULTS.txt
 ├── requirements.txt
 ├── pyproject.toml
-├── .gitignore
 ├── LICENSE
+├── .gitignore
 ├── docs/
+├── reports/
 └── screenshots/
-```
-## Limitations
 
-This project is an educational prototype. It uses simplified engineering assumptions and is not approved for operational engineering decisions. All results should be independently verified.
+10. Limitations and Engineering Disclaimer
 
-## Author
+This application is an educational prototype developed to demonstrate basic petroleum engineering calculations and Python programming practices.
+
+It uses simplified engineering assumptions and does not replace professional engineering software, field measurements, engineering standards, or qualified engineering judgment.
+
+It has not been certified or approved for operational engineering decisions. All calculations and input data must be independently verified before any real-world application.
+
+11. Author
 
 Ibrahim Adnan Aminu
 Petroleum Engineering Student
 Bayero University Kano (BUK)
+
+GitHub: https://github.com/Ibrahim26169658
+
+Repository: https://github.com/Ibrahim26169658/petroleum-engineering-calculator

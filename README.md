@@ -1,17 +1,17 @@
-Project 01: Petroleum Engineering Calculator
+# Project 01: Petroleum Engineering Calculator
 
 Author: Ibrahim Adnan Aminu
 Institution: Bayero University Kano (BUK)
 Department: Petroleum Engineering
 Programming Language: Python
 
-Project Overview
+## Project Overview
 
 The Petroleum Engineering Calculator is a Python application developed to perform basic petroleum engineering calculations accurately and efficiently.
 
 It is designed as an educational engineering tool for students and beginners learning Python programming and petroleum engineering applications.
 
-Features
+## Features
 
 * Drilling interval calculation
 * Rate of Penetration (ROP) calculation
@@ -22,7 +22,7 @@ Features
 * Structured engineering reports
 * Command-line interface
 
-Engineering Formulas
+## Engineering Formulas
 
 1. Drilling Interval
 
@@ -46,7 +46,7 @@ Hydrostatic Pressure (bar) = 0.0981 × Mud Weight (g/cm³) × TVD (m)
 
 Hydrostatic pressure uses True Vertical Depth (TVD), not Measured Depth (MD).
 
-Sample Calculation
+## Sample Calculation
 
 Example well: Taura-1
 
@@ -56,11 +56,11 @@ Example well: Taura-1
 * Hydrostatic pressure: 294.30 bar
 * Total drilling cost: NGN 2,000,000.00
 
-Input Validation
+## Input Validation
 
 The application checks user inputs and rejects invalid values, including negative measurements, invalid depths, zero drilling time, non-finite numbers and incorrect data types.
 
-Testing
+## Testing
 
 The project includes automated unit tests using Python’s unittest framework.
 
@@ -75,21 +75,23 @@ Run the tests using:
 
 python -m unittest -v
 
-Installation and Usage
+## Installation and Usage
 
 Requirement: Python 3.8 or later.
 
 Clone the repository:
 
+```bash
 git clone https://github.com/Ibrahim26169658/petroleum-engineering-calculator.git
 cd petroleum-engineering-calculator
-
-Run the calculator:
-
 python calculator.py
 
+**Run tests:**
 
-Technologies Used
+```bash
+python -m unittest -v
+
+## Technologies Used
 
 * Python
 * unittest
@@ -98,7 +100,7 @@ Technologies Used
 
 The project uses Python’s standard library and requires no external dependencies.
 
-Project Structure
+## Project Structure
 
 petroleum-engineering-calculator/
 ├── calculator.py
@@ -112,11 +114,11 @@ petroleum-engineering-calculator/
 ├── docs/
 └── screenshots/
 
-Limitations
+## Limitations
 
 This project is an educational prototype. It uses simplified engineering assumptions and is not approved for operational engineering decisions. All results should be independently verified.
 
-Author
+## Author
 
 Ibrahim Adnan Aminu
 Petroleum Engineering Student

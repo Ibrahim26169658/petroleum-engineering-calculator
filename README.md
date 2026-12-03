@@ -75,12 +75,13 @@ Run the tests using:
 
 python -m unittest -v
 
-Installation and Usage
+## Installation and Usage
 
-Requirement: Python 3.8 or later.
+**Requirement:** Python 3.8 or later.
 
 Clone the repository:
 
+```bash
 git clone https://github.com/Ibrahim26169658/petroleum-engineering-calculator.git
 cd petroleum-engineering-calculator
 

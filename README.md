@@ -40,6 +40,10 @@ Total Production = Daily Production Rate × Production Days
 
 Hydrostatic Pressure (bar) = 0.0981 × Mud Weight (g/cm³) × TVD (m)
 
+**5. Drilling Cost**
+
+Total Drilling Cost = Daily Drilling Cost × Drilling Days
+
 ## Sample Calculation
 
 Example well: Taura-1
@@ -88,3 +92,23 @@ petroleum-engineering-calculator/
 ├── LICENSE
 ├── docs/
 └── screenshots/
+
+## Installation and Usage
+
+### Requirements
+- Python 3.8 or later
+
+### Run the Calculator
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Ibrahim26169658/petroleum-engineering-calculator.git
+cd petroleum-engineering-calculator
+
+## Documentation and Evidence
+
+- [Technical Documentation](docs/TECHNICAL_DOCUMENTATION.md)
+- [Sample Run Output](docs/SAMPLE_RUN_OUTPUT.txt)
+- [Project Screenshots](screenshots/)
+- [Automated Test Results](TEST_RESULTS.txt)

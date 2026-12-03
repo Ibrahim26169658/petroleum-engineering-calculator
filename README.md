@@ -1,27 +1,90 @@
-# Project Screenshots
+# Project 01: Petroleum Engineering Calculator
 
-The images in this folder document earlier development and testing
-sessions in Google Colab.
+**Author:** Ibrahim Adnan Aminu  
+**Institution:** Bayero University Kano (BUK)  
+**Department:** Petroleum Engineering  
+**Programming Language:** Python
 
-## Screenshot descriptions
+## Project Overview
 
-### 1. Taura-1 calculation report
-An earlier sample calculation report.
+The Petroleum Engineering Calculator is a Python application developed to perform basic petroleum engineering calculations accurately and efficiently.
 
-### 2. Historical automated test run
-The screenshot showing 12 passing tests is from an earlier version.
-It is not the latest test result.
+It is designed as an educational engineering tool for students and beginners learning Python programming and petroleum engineering applications.
 
-### 3. Input validation
-An example of the application rejecting negative drilling days.
+## Features
 
-## Latest verification
+- Drilling interval calculation
+- Rate of Penetration (ROP) calculation
+- Total production calculation
+- Drilling cost estimation
+- Hydrostatic pressure calculation
+- Input validation and error handling
+- Structured engineering reports
+- Command-line interface
 
-The updated working copy was tested separately:
-- 61 automated tests passed.
-- 0 failures.
-- 0 errors.
-- Command-line sample execution returned exit code 0.
+## Engineering Formulas
 
-The latest verification is recorded in TEST_RESULTS.txt.
-All screenshots were taken in Google Colab.
+**1. Drilling Interval**
+
+Drilling Interval = Final Measured Depth − Initial Measured Depth
+
+**2. Rate of Penetration**
+
+ROP = Drilling Interval / Drilling Time
+
+**3. Total Production**
+
+Total Production = Daily Production Rate × Production Days
+
+**4. Hydrostatic Pressure**
+
+Hydrostatic Pressure (bar) = 0.0981 × Mud Weight (g/cm³) × TVD (m)
+
+## Sample Calculation
+
+Example well: Taura-1
+
+- Drilling interval: 500 m
+- Rate of penetration: 25 m/hr
+- Total production: 25,500 bbl
+- Hydrostatic pressure: 294.30 bar
+- Total drilling cost: NGN 2,000,000.00
+
+## Input Validation
+
+The application checks user inputs and rejects invalid values, including negative measurements, invalid depths, zero drilling time, non-finite numbers and incorrect data types.
+
+## Testing
+
+The project includes automated unit tests using Python's `unittest` framework.
+
+**Latest verified test results:**
+- Total tests: 61
+- Passed: 61
+- Failed: 0
+- Errors: 0
+
+## Technologies Used
+
+- Python
+- unittest
+- GitHub
+- Google Colab
+
+The project uses Python's standard library and requires no external dependencies.
+
+## Project Structure
+
+```text
+petroleum-engineering-calculator/
+│
+├── calculator.py
+├── test_calculator.py
+├── README.md
+├── TEST_RESULTS.txt
+├── requirements.txt
+├── pyproject.toml
+├── .gitignore
+├── LICENSE
+├── docs/
+└── screenshots/

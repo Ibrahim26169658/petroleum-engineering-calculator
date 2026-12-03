@@ -88,7 +88,6 @@ Run the calculator:
 
 python calculator.py
 
-python calculator.py
 
 Technologies Used
 

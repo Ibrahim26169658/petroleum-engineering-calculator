@@ -91,6 +91,7 @@ python calculator.py
 ```bash
 python -m unittest -v
 
+
 ## Technologies Used
 
 * Python
@@ -101,7 +102,7 @@ python -m unittest -v
 The project uses Python’s standard library and requires no external dependencies.
 
 ## Project Structure
-
+```text
 petroleum-engineering-calculator/
 ├── calculator.py
 ├── test_calculator.py
@@ -113,7 +114,7 @@ petroleum-engineering-calculator/
 ├── LICENSE
 ├── docs/
 └── screenshots/
-
+```
 ## Limitations
 
 This project is an educational prototype. It uses simplified engineering assumptions and is not approved for operational engineering decisions. All results should be independently verified.

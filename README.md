@@ -81,14 +81,15 @@ Requirement: Python 3.8 or later.
 
 Clone the repository:
 
-```bash
 git clone https://github.com/Ibrahim26169658/petroleum-engineering-calculator.git
 cd petroleum-engineering-calculator
+
+Run the calculator:
+
 python calculator.py
 
-**Run tests:**
+Run tests:
 
-```bash
 python -m unittest -v
 
 

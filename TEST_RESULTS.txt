@@ -2,20 +2,23 @@ PROJECT 01: PETROLEUM ENGINEERING CALCULATOR
 AUTOMATED TEST RESULTS
 
 Project: Petroleum Engineering Calculator
+Author: Ibrahim Adnan Aminu
+Institution: Bayero University Kano (BUK)
+Department: Petroleum Engineering
 Language: Python
 Testing Framework: unittest
 Environment: Google Colab
 
 TEST SUMMARY
-------------
-Total Tests: 61
-Passed: 61
+
+Total Tests: 66
+Passed: 66
 Failed: 0
 Errors: 0
 Final Status: PASS
 
 TESTED FUNCTIONALITIES
-----------------------
+
 1. Drilling interval calculation
 2. Rate of penetration (ROP)
 3. Total production calculation
@@ -30,23 +33,35 @@ TESTED FUNCTIONALITIES
 12. Report currency formatting
 13. Invalid WellData object rejection
 14. Boundary and invalid-depth validation
+15. Extremely large integer input rejection
+16. Calculation-result overflow protection
 
 TEST EXECUTION
---------------
-Executed from the extracted project directory in Google Colab.
+
+Executed from the project working directory in Google Colab.
 
 Test framework: Python unittest
-Result: Ran 61 tests
+Command: python -m unittest -v
+
+Result: Ran 66 tests
 Status: OK
 
+CODE QUALITY
+
+Ruff linting: PASS
+Command: ruff check calculator.py test_calculator.py
+
 VERIFICATION NOTE
------------------
-The 61-test result was verified in the updated working copy.
-The command-line application was also executed successfully
-using the Taura-1 sample inputs and returned exit code 0.
+
+The 66-test result was verified in the updated working copy.
+The updated calculator also passed the Ruff code-quality check.
+
+The package build, installation and command-line execution
+were previously verified. Rebuild and retest the distribution
+after the latest source changes before publishing a new release.
 
 FINAL STATUS
-------------
-ALL 61 AUTOMATED TESTS PASSED.
+
+ALL 66 AUTOMATED TESTS PASSED.
 
 Project 01: Petroleum Engineering Calculator

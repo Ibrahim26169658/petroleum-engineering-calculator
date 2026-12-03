@@ -259,6 +259,64 @@ class TestPetroleumCalculator(unittest.TestCase):
         self.assertAlmostEqual(pressure, 294.3, places=3)
 
 
+    def test_none_well_name_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Well name must be text"):
+            validate_well_data(self.make_well(well_name=None))
+
+    def test_numeric_well_name_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Well name must be text"):
+            validate_well_data(self.make_well(well_name=123))
+
+    def test_none_operator_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Operator must be text"):
+            validate_well_data(self.make_well(operator=None))
+
+    def test_numeric_operator_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Operator must be text"):
+            validate_well_data(self.make_well(operator=123))
+
+
+
+    def test_none_well_data_object_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Input must be a WellData object"):
+            validate_well_data(None)
+
+    def test_invalid_well_data_object_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Input must be a WellData object"):
+            validate_well_data({"well_name": "Taura-1"})
+
+
+    def test_default_currency_is_ngn(self):
+        well = self.make_well()
+        self.assertEqual(well.currency_code, "NGN")
+
+    def test_usd_currency_accepted(self):
+        well = self.make_well(currency_code="USD")
+        validate_well_data(well)
+        self.assertEqual(well.currency_code, "USD")
+
+    def test_lowercase_currency_normalized(self):
+        well = self.make_well(currency_code="usd")
+        validate_well_data(well)
+        self.assertEqual(well.currency_code, "USD")
+
+    def test_invalid_currency_name_rejected(self):
+        with self.assertRaises(ValueError):
+            validate_well_data(self.make_well(currency_code="Naira"))
+
+    def test_numeric_currency_rejected(self):
+        with self.assertRaises(ValueError):
+            validate_well_data(self.make_well(currency_code=123))
+
+    def test_currency_in_report(self):
+        report = build_report(self.make_well(currency_code="USD"))
+        self.assertEqual(report["currency_code"], "USD")
+
+    def test_currency_in_formatted_report(self):
+        report = build_report(self.make_well(currency_code="USD"))
+        formatted = format_report(report)
+        self.assertIn("Total drilling cost (USD)", formatted)
+
 if __name__ == "__main__":
     unittest.main()
     

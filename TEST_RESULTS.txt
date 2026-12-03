@@ -4,41 +4,49 @@ AUTOMATED TEST RESULTS
 Project: Petroleum Engineering Calculator
 Language: Python
 Testing Framework: unittest
+Environment: Google Colab
 
 TEST SUMMARY
 ------------
-Total Tests: 48
-Passed: 48
+Total Tests: 61
+Passed: 61
 Failed: 0
 Errors: 0
+Final Status: PASS
 
 TESTED FUNCTIONALITIES
 ----------------------
 1. Drilling interval calculation
-2. Rate of Penetration (ROP)
+2. Rate of penetration (ROP)
 3. Total production calculation
 4. Drilling cost calculation
-5. Hydrostatic pressure from mud weight and true vertical depth
-6. Deviated well: TVD is not replaced by measured depth
+5. Hydrostatic pressure calculation using TVD
+6. Deviated-well MD and TVD distinction
 7. Input validation and report integration
-8. Empty well name and invalid operator rejection
-9. Invalid numerical inputs, including text and None
-10. Boolean rejection
-11. NaN, positive infinity, and negative infinity rejection
-12. Invalid mud weight and invalid TVD rejection
+8. Well name and operator validation
+9. Invalid numerical input rejection
+10. Boolean, NaN and infinity rejection
+11. Currency-code validation and normalization
+12. Report currency formatting
+13. Invalid WellData object rejection
+14. Boundary and invalid-depth validation
 
 TEST EXECUTION
 --------------
-Command:
-python -m unittest -v test_calculator
+Executed from the extracted project directory in Google Colab.
 
-Result:
-Ran 48 tests in 0.004s
+Test framework: Python unittest
+Result: Ran 61 tests
+Status: OK
 
-OK
+VERIFICATION NOTE
+-----------------
+The 61-test result was verified in the updated working copy.
+The command-line application was also executed successfully
+using the Taura-1 sample inputs and returned exit code 0.
 
 FINAL STATUS
 ------------
-ALL 48 AUTOMATED TESTS PASSED.
+ALL 61 AUTOMATED TESTS PASSED.
 
 Project 01: Petroleum Engineering Calculator

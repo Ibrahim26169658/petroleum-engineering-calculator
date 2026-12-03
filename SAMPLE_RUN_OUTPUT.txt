@@ -1,0 +1,13 @@
+PETROLEUM ENGINEERING CALCULATION REPORT
+========================================
+Well: Taura-1
+Operator: DrillDoc Energy
+Drilling interval: 500.00 m
+Rate of penetration (ROP): 25.00 m/hr
+Total production: 25500.00 bbl
+Mud weight: 1.25 g/cm³
+True vertical depth (TVD): 2400.00 m
+Hydrostatic pressure: 294.30 bar
+Total drilling cost (NGN): 2,000,000.00 NGN
+========================================
+Educational calculations only; verify all engineering data independently.

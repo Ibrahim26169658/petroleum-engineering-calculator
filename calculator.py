@@ -24,6 +24,7 @@ class WellData:
     tvd_m: float
     daily_drilling_cost: float = 0.0
     drilling_days: float = 0.0
+    currency_code: str = "NGN"
 
 
 def validate_finite(*values: float) -> None:
@@ -36,11 +37,31 @@ def validate_finite(*values: float) -> None:
 
 
 def validate_well_data(data: WellData) -> None:
+    if not isinstance(data, WellData):
+        raise ValueError("Input must be a WellData object.")
+
+    if not isinstance(data.well_name, str):
+        raise ValueError("Well name must be text.")
+
     if not data.well_name.strip():
         raise ValueError("Well name cannot be empty.")
 
+    if not isinstance(data.operator, str):
+        raise ValueError("Operator must be text.")
+
     if not data.operator.strip():
         raise ValueError("Operator cannot be empty.")
+
+    if not isinstance(data.currency_code, str):
+        raise ValueError("Currency code must be text.")
+
+    data.currency_code = data.currency_code.strip().upper()
+
+    if (
+        len(data.currency_code) != 3
+        or not data.currency_code.isalpha()
+    ):
+        raise ValueError("Currency code must contain three letters, such as NGN or USD.")
 
     validate_finite(
         data.initial_depth_m,
@@ -175,6 +196,7 @@ def build_report(data: WellData) -> dict:
     return {
         "well_name": data.well_name,
         "operator": data.operator,
+        "currency_code": data.currency_code,
         "drilling_interval_m": interval,
         "rop_m_hr": rop,
         "total_production_bbl": total,
@@ -197,7 +219,8 @@ def format_report(report: dict) -> str:
         f"Mud weight: {report['mud_weight_g_cm3']:.2f} g/cm³\n"
         f"True vertical depth (TVD): {report['true_vertical_depth_m']:.2f} m\n"
         f"Hydrostatic pressure: {report['hydrostatic_pressure_bar']:.2f} bar\n"
-        f"Total drilling cost: {report['drilling_cost']:,.2f}\n"
+        f"Total drilling cost ({report['currency_code']}): "
+        f"{report['drilling_cost']:,.2f} {report['currency_code']}\n"
         "========================================\n"
         "Educational calculations only; verify all engineering data independently.\n"
     )

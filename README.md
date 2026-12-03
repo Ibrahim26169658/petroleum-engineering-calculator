@@ -3,72 +3,120 @@ Project 01: Petroleum Engineering Calculator
 Author: Ibrahim Adnan Aminu
 Institution: Bayero University Kano (BUK)
 Department: Petroleum Engineering
-Language: Python
+Programming Language: Python
 
 Project Overview
 
-A Python application for performing basic petroleum engineering calculations. It demonstrates programming, engineering problem-solving, input validation, and automated testing.
+The Petroleum Engineering Calculator is a Python application developed to perform basic petroleum engineering calculations accurately and efficiently.
+
+It is designed as an educational engineering tool for students and beginners learning Python programming and petroleum engineering applications.
 
 Features
 
 * Drilling interval calculation
-* Rate of penetration (ROP)
+* Rate of Penetration (ROP) calculation
 * Total production calculation
 * Drilling cost estimation
 * Hydrostatic pressure calculation
 * Input validation and error handling
-* Command-line reporting
+* Structured engineering reports
+* Command-line interface
 
-Engineering Equations
+Engineering Formulas
 
-1. Drilling interval = Final MD − Initial MD
-2. ROP = Drilling interval ÷ Drilling time
-3. Total production = Daily production × Production days
-4. Drilling cost = Daily drilling cost × Drilling days
-5. Hydrostatic pressure (bar) = 0.0981 × Mud weight (g/cm³) × TVD (m)
+1. Drilling Interval
 
-Hydrostatic pressure uses true vertical depth (TVD), not measured depth (MD).
+Drilling Interval = Final Measured Depth − Initial Measured Depth
+
+2. Rate of Penetration
+
+ROP = Drilling Interval / Drilling Time
+
+3. Total Production
+
+Total Production = Daily Production Rate × Production Days
+
+4. Drilling Cost
+
+Total Drilling Cost = Daily Drilling Cost × Drilling Days
+
+5. Hydrostatic Pressure
+
+Hydrostatic Pressure (bar) = 0.0981 × Mud Weight (g/cm³) × TVD (m)
+
+Hydrostatic pressure uses True Vertical Depth (TVD), not Measured Depth (MD).
+
+Sample Calculation
+
+Example well: Taura-1
+
+* Drilling interval: 500 m
+* Rate of penetration: 25 m/hr
+* Total production: 25,500 bbl
+* Hydrostatic pressure: 294.30 bar
+* Total drilling cost: NGN 2,000,000.00
+
+Input Validation
+
+The application checks user inputs and rejects invalid values, including negative measurements, invalid depths, zero drilling time, non-finite numbers and incorrect data types.
 
 Testing
 
-The project has a reported test result of:
+The project includes automated unit tests using Python’s unittest framework.
 
-* 61 tests passed
-* 0 failures
-* 0 errors
+Latest recorded test results:
 
-Run tests using:
+* Total tests: 61
+* Passed: 61
+* Failed: 0
+* Errors: 0
+
+Run the tests using:
 
 python -m unittest -v
 
 Installation and Usage
 
-Requires Python 3.8 or later.
+Requirement: Python 3.8 or later.
 
 Clone the repository:
 
 git clone https://github.com/Ibrahim26169658/petroleum-engineering-calculator.git
 cd petroleum-engineering-calculator
 
-Run the application:
+Run the calculator:
 
 python calculator.py
 
-Repository Contents
+Technologies Used
 
-* calculator.py — Main application
-* test_calculator.py — Automated tests
-* TEST_RESULTS.txt — Test results
-* TECHNICAL_DOCUMENTATION.md — Technical documentation
-* SAMPLE_RUN_OUTPUT.txt — Sample calculation output
-* screenshots/ — Project screenshots
+* Python
+* unittest
+* GitHub
+* Google Colab
+
+The project uses Python’s standard library and requires no external dependencies.
+
+Project Structure
+
+petroleum-engineering-calculator/
+├── calculator.py
+├── test_calculator.py
+├── README.md
+├── TEST_RESULTS.txt
+├── requirements.txt
+├── pyproject.toml
+├── .gitignore
+├── LICENSE
+├── docs/
+└── screenshots/
 
 Limitations
 
-This is an educational prototype. Its calculations use simplified assumptions and are not approved for operational engineering decisions. All results should be independently verified.
+This project is an educational prototype. It uses simplified engineering assumptions and is not approved for operational engineering decisions. All results should be independently verified.
 
 Author
 
 Ibrahim Adnan Aminu
 Petroleum Engineering Student
-Bayero University Kano
+Bayero University Kano (BUK)

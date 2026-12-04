@@ -1,3 +1,4 @@
+
 """Educational Petroleum Engineering Calculator.
 
 This program demonstrates basic drilling and production calculations.
@@ -5,7 +6,7 @@ It is an educational prototype, not certified operational engineering software.
 """
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 # P (bar) = 0.0981 × MW (g/cm³) × TVD (m)
 HYDROSTATIC_PRESSURE_FACTOR = 0.0981
@@ -28,15 +29,42 @@ class WellData:
 
 
 def validate_finite(*values: float) -> None:
-    """Reject non-numeric, NaN and infinite values."""
+    """Reject non-numeric, non-finite and out-of-range values."""
     for value in values:
         if isinstance(value, bool) or not isinstance(value, (int, float)):
             raise ValueError("All numerical inputs must be valid numbers.")
-        if not math.isfinite(value):
-            raise ValueError("NaN and infinity are not allowed.")
+
+        try:
+            finite = math.isfinite(value)
+        except OverflowError:
+            finite = False
+
+        if not finite:
+            raise ValueError(
+                "NaN, infinity, and numbers outside the supported range "
+                "are not allowed."
+            )
 
 
-def validate_well_data(data: WellData) -> None:
+def validate_calculation_result(
+    value: float, calculation_name: str
+) -> float:
+    """Reject calculation results outside the supported numeric range."""
+    try:
+        finite = math.isfinite(value)
+    except OverflowError:
+        finite = False
+
+    if not finite:
+        raise ValueError(
+            f"{calculation_name} result is outside the supported numeric range."
+        )
+
+    return value
+
+
+def validate_well_data(data: WellData) -> WellData:
+    """Validate well data and return a cleaned copy without mutating the input."""
     if not isinstance(data, WellData):
         raise ValueError("Input must be a WellData object.")
 
@@ -55,13 +83,16 @@ def validate_well_data(data: WellData) -> None:
     if not isinstance(data.currency_code, str):
         raise ValueError("Currency code must be text.")
 
-    data.currency_code = data.currency_code.strip().upper()
+    currency_code = data.currency_code.strip().upper()
 
     if (
-        len(data.currency_code) != 3
-        or not data.currency_code.isalpha()
+        len(currency_code) != 3
+        or not currency_code.isascii()
+        or not currency_code.isalpha()
     ):
-        raise ValueError("Currency code must contain three letters, such as NGN or USD.")
+        raise ValueError(
+            "Currency code must contain three letters, such as NGN or USD."
+        )
 
     validate_finite(
         data.initial_depth_m,
@@ -87,7 +118,7 @@ def validate_well_data(data: WellData) -> None:
     if data.daily_production_bbl < 0:
         raise ValueError("Daily production cannot be negative.")
 
-    if not isinstance(data.production_days, int) or isinstance(data.production_days, bool):
+    if not isinstance(data.production_days, int):
         raise ValueError("Production days must be a whole number.")
 
     if data.production_days < 0:
@@ -110,6 +141,13 @@ def validate_well_data(data: WellData) -> None:
     if data.drilling_days < 0:
         raise ValueError("Drilling days cannot be negative.")
 
+    return replace(
+        data,
+        well_name=data.well_name.strip(),
+        operator=data.operator.strip(),
+        currency_code=currency_code,
+    )
+
 
 def calculate_drilling_interval(
     initial_depth_m: float, final_depth_m: float
@@ -119,7 +157,8 @@ def calculate_drilling_interval(
     if initial_depth_m < 0 or final_depth_m <= initial_depth_m:
         raise ValueError("Check the entered depths.")
 
-    return final_depth_m - initial_depth_m
+    result = final_depth_m - initial_depth_m
+    return validate_calculation_result(result, "Drilling interval")
 
 
 def calculate_rop(interval_m: float, drilling_time_hr: float) -> float:
@@ -128,7 +167,8 @@ def calculate_rop(interval_m: float, drilling_time_hr: float) -> float:
     if interval_m < 0 or drilling_time_hr <= 0:
         raise ValueError("Interval must be non-negative and time must be positive.")
 
-    return interval_m / drilling_time_hr
+    result = interval_m / drilling_time_hr
+    return validate_calculation_result(result, "ROP")
 
 
 def calculate_total_production(daily_rate_bbl: float, days: int) -> float:
@@ -137,10 +177,11 @@ def calculate_total_production(daily_rate_bbl: float, days: int) -> float:
     if daily_rate_bbl < 0 or days < 0:
         raise ValueError("Production rate and days cannot be negative.")
 
-    if not isinstance(days, int) or isinstance(days, bool):
+    if not isinstance(days, int):
         raise ValueError("Production days must be a whole number.")
 
-    return daily_rate_bbl * days
+    result = daily_rate_bbl * days
+    return validate_calculation_result(result, "Total production")
 
 
 def calculate_drilling_cost(
@@ -151,10 +192,13 @@ def calculate_drilling_cost(
     if daily_cost < 0 or drilling_days < 0:
         raise ValueError("Daily cost and drilling days cannot be negative.")
 
-    return daily_cost * drilling_days
+    result = daily_cost * drilling_days
+    return validate_calculation_result(result, "Drilling cost")
 
 
-def calculate_hydrostatic_pressure(mud_weight_g_cm3: float, tvd_m: float) -> float:
+def calculate_hydrostatic_pressure(
+    mud_weight_g_cm3: float, tvd_m: float
+) -> float:
     """Return hydrostatic pressure in bar.
 
     P = 0.0981 × MW × TVD
@@ -166,14 +210,17 @@ def calculate_hydrostatic_pressure(mud_weight_g_cm3: float, tvd_m: float) -> flo
 
     if mud_weight_g_cm3 <= 0:
         raise ValueError("Mud weight must be greater than zero.")
+
     if tvd_m < 0:
         raise ValueError("True vertical depth (TVD) cannot be negative.")
 
-    return HYDROSTATIC_PRESSURE_FACTOR * mud_weight_g_cm3 * tvd_m
+    result = HYDROSTATIC_PRESSURE_FACTOR * mud_weight_g_cm3 * tvd_m
+    return validate_calculation_result(result, "Hydrostatic pressure")
 
 
 def build_report(data: WellData) -> dict:
-    validate_well_data(data)
+    """Build a report using validated and cleaned well data."""
+    data = validate_well_data(data)
 
     interval = calculate_drilling_interval(
         data.initial_depth_m, data.final_depth_m
@@ -218,7 +265,8 @@ def format_report(report: dict) -> str:
         f"Total production: {report['total_production_bbl']:.2f} bbl\n"
         f"Mud weight: {report['mud_weight_g_cm3']:.2f} g/cm³\n"
         f"True vertical depth (TVD): {report['true_vertical_depth_m']:.2f} m\n"
-        f"Hydrostatic pressure: {report['hydrostatic_pressure_bar']:.2f} bar\n"
+        f"Hydrostatic pressure: "
+        f"{report['hydrostatic_pressure_bar']:.2f} bar\n"
         f"Total drilling cost ({report['currency_code']}): "
         f"{report['drilling_cost']:,.2f} {report['currency_code']}\n"
         "========================================\n"

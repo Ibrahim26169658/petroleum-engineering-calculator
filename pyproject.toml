@@ -1,5 +1,6 @@
+
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77.0.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -11,14 +12,32 @@ authors = [
 ]
 readme = "README.md"
 requires-python = ">=3.8"
-license = {text = "MIT"}
-classifiers = [
-    "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
-    "Operating System :: OS Independent",
-    "Intended Audience :: Education",
-    "Topic :: Scientific/Engineering",
+license = "MIT"
+license-files = ["LICENSE"]
+
+keywords = [
+    "petroleum",
+    "engineering",
+    "calculator",
+    "education",
+    "oil-and-gas",
+    "reservoir",
+    "drilling"
 ]
+
+classifiers = [
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Education",
+]
+
+[project.urls]
+Homepage = "https://github.com/Ibrahim26169658/petroleum-engineering-calculator"
+Repository = "https://github.com/Ibrahim26169658/petroleum-engineering-calculator"
+Issues = "https://github.com/Ibrahim26169658/petroleum-engineering-calculator/issues"
 
 [project.scripts]
 petroleum-calculator = "calculator:main"

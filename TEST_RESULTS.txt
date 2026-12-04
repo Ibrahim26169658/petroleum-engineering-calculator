@@ -1,4 +1,5 @@
 PROJECT 01: PETROLEUM ENGINEERING CALCULATOR
+
 AUTOMATED TEST RESULTS
 
 Author: Ibrahim Adnan Aminu
@@ -8,27 +9,29 @@ Programming Language: Python
 Project Version: 1.0.0
 Verification Date: 4 December 2026
 
-========================================
+⸻
 
 1. UNIT TEST RESULTS
-    ========================================
 
-Total Tests: 68
-Passed: 68
-Failed: 0
-Errors: 0
+Test Metric	Result
+Total Tests	68
+Passed	68
+Failed	0
+Errors	0
 
 Status: ALL TESTS PASSED
 
-========================================
+⸻
+
 2. CODE QUALITY
 
-Ruff Linting: PASSED
-Python Compilation: PASSED
-Package Build: PASSED
-GitHub Synchronization: VERIFIED
+* Ruff Linting: PASSED
+* Python Compilation: PASSED
+* Package Build: PASSED
+* GitHub Synchronization: VERIFIED
 
-========================================
+⸻
+
 3. TESTED ENGINEERING FEATURES
 
 * Drilling interval calculation
@@ -42,32 +45,34 @@ GitHub Synchronization: VERIFIED
 * Numerical overflow handling
 * Invalid input and exception handling
 
-========================================
+⸻
+
 4. VERIFICATION COMMANDS
 
-Unit tests:
+Unit tests
+
 python -m unittest -v
 
-Code quality:
+Code quality
+
 ruff check .
 
-Python compilation:
+Python compilation
+
 python -m py_compile calculator.py test_calculator.py
 
-Package build:
+Package build
+
 python -m build
 
-========================================
+⸻
+
 5. FINAL ASSESSMENT
 
 All 68 automated unit tests passed.
+
 No test failures or errors were recorded.
 
-The project successfully passed the reported
-code quality, syntax compilation and package
-build checks.
+The project successfully passed the reported code quality, syntax compilation and package build checks.
 
-NOTE:
-This is an educational petroleum engineering
-software project. It is not certified for
-operational oilfield or safety-critical use.
+NOTE: This is an educational petroleum engineering software project. It is not certified for operational oilfield or safety-critical use.

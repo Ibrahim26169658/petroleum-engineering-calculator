@@ -44,3 +44,5 @@ petroleum-calculator = "calculator:main"
 
 [tool.setuptools]
 py-modules = ["calculator"]
+[tool.ruff.lint]
+ignore = ["TRY004"]

@@ -83,25 +83,39 @@ Calculation results are also checked to prevent non-finite numerical outputs.
 
 6. Testing and Quality Assurance
 
-The project includes automated unit tests implemented with Python’s unittest framework.
+### Latest Verified Test Results
 
-Latest verified test results:
+| Test Metric | Result |
+|---|---:|
+| Total Tests | 68 |
+| Passed | 68 |
+| Failed | 0 |
+| Errors | 0 |
 
-Test metric	Result
-Total tests	66
-Passed	66
-Failed	0
-Errors	0
+**Final Status: ALL TESTS PASSED**
 
-Ruff code-quality checks also passed.
+Additional quality checks:
 
-Run the test suite:
+- Ruff: All checks passed.
+- Python compilation: Passed.
+- Package build: Successful.
+- Git synchronization: Verified.
 
-python -m unittest -v
+Run tests:
 
-Run the code-quality check:
+    python -m unittest -v
 
-ruff check calculator.py test_calculator.py
+Run linting:
+
+    ruff check .
+
+Compile Python files:
+
+    python -m py_compile calculator.py test_calculator.py
+
+Build package:
+
+    python -m build
 
 7. Installation and Usage
 

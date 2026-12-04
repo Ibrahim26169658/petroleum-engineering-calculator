@@ -1,67 +1,73 @@
 PROJECT 01: PETROLEUM ENGINEERING CALCULATOR
 AUTOMATED TEST RESULTS
 
-Project: Petroleum Engineering Calculator
 Author: Ibrahim Adnan Aminu
-Institution: Bayero University Kano (BUK)
+Institution: Bayero University Kano
 Department: Petroleum Engineering
-Language: Python
-Testing Framework: unittest
-Environment: Google Colab
+Programming Language: Python
+Project Version: 1.0.0
+Verification Date: 4 December 2026
 
-TEST SUMMARY
+========================================
 
-Total Tests: 66
-Passed: 66
+1. UNIT TEST RESULTS
+    ========================================
+
+Total Tests: 68
+Passed: 68
 Failed: 0
 Errors: 0
-Final Status: PASS
 
-TESTED FUNCTIONALITIES
+Status: ALL TESTS PASSED
 
-1. Drilling interval calculation
-2. Rate of penetration (ROP)
-3. Total production calculation
-4. Drilling cost calculation
-5. Hydrostatic pressure calculation using TVD
-6. Deviated-well MD and TVD distinction
-7. Input validation and report integration
-8. Well name and operator validation
-9. Invalid numerical input rejection
-10. Boolean, NaN and infinity rejection
-11. Currency-code validation and normalization
-12. Report currency formatting
-13. Invalid WellData object rejection
-14. Boundary and invalid-depth validation
-15. Extremely large integer input rejection
-16. Calculation-result overflow protection
+========================================
+2. CODE QUALITY
 
-TEST EXECUTION
+Ruff Linting: PASSED
+Python Compilation: PASSED
+Package Build: PASSED
+GitHub Synchronization: VERIFIED
 
-Executed from the project working directory in Google Colab.
+========================================
+3. TESTED ENGINEERING FEATURES
 
-Test framework: Python unittest
-Command: python -m unittest -v
+* Drilling interval calculation
+* Rate of Penetration (ROP)
+* Total production calculation
+* Drilling cost calculation
+* Hydrostatic pressure calculation
+* True Vertical Depth validation
+* Well data validation
+* Currency validation
+* Numerical overflow handling
+* Invalid input and exception handling
 
-Result: Ran 66 tests
-Status: OK
+========================================
+4. VERIFICATION COMMANDS
 
-CODE QUALITY
+Unit tests:
+python -m unittest -v
 
-Ruff linting: PASS
-Command: ruff check calculator.py test_calculator.py
+Code quality:
+ruff check .
 
-VERIFICATION NOTE
+Python compilation:
+python -m py_compile calculator.py test_calculator.py
 
-The 66-test result was verified in the updated working copy.
-The updated calculator also passed the Ruff code-quality check.
+Package build:
+python -m build
 
-The package build, installation and command-line execution
-were previously verified. Rebuild and retest the distribution
-after the latest source changes before publishing a new release.
+========================================
+5. FINAL ASSESSMENT
 
-FINAL STATUS
+All 68 automated unit tests passed.
+No test failures or errors were recorded.
 
-ALL 66 AUTOMATED TESTS PASSED.
+The project successfully passed the reported
+code quality, syntax compilation and package
+build checks.
 
-Project 01: Petroleum Engineering Calculator
+NOTE:
+This is an educational petroleum engineering
+software project. It is not certified for
+operational oilfield or safety-critical use.

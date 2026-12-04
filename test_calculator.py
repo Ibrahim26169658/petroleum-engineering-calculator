@@ -1,16 +1,17 @@
-import unittest
+
 import math
+import unittest
 
 from calculator import (
     WellData,
-    validate_well_data,
+    build_report,
+    calculate_drilling_cost,
     calculate_drilling_interval,
+    calculate_hydrostatic_pressure,
     calculate_rop,
     calculate_total_production,
-    calculate_drilling_cost,
-    calculate_hydrostatic_pressure,
-    build_report,
     format_report,
+    validate_well_data,
 )
 
 
@@ -130,7 +131,9 @@ class TestPetroleumCalculator(unittest.TestCase):
 
     def test_hydrostatic_pressure_in_report(self):
         report = build_report(self.make_well())
-        self.assertAlmostEqual(report["hydrostatic_pressure_bar"], 367.875, places=3)
+        self.assertAlmostEqual(
+            report["hydrostatic_pressure_bar"], 367.875, places=3
+        )
 
     def test_invalid_string_input_rejected(self):
         with self.assertRaises(ValueError):
@@ -204,23 +207,30 @@ class TestPetroleumCalculator(unittest.TestCase):
         self.assertEqual(calculate_hydrostatic_pressure(1.25, 0), 0.0)
 
     def test_deviated_well_uses_tvd_not_measured_depth(self):
-        # Measured depth is 3000 m. TVD is 2400 m. These must not be treated as equal.
+        # Measured depth is 3000 m. TVD is 2400 m.
         # P = 0.0981 × 1.25 × 2400 = 294.3 bar.
-        # Substituting measured depth would incorrectly return 367.875 bar.
         well = self.make_well(tvd_m=2400)
         report = build_report(well)
         expected = 0.0981 * 1.25 * 2400
 
-        self.assertAlmostEqual(report["hydrostatic_pressure_bar"], expected, places=6)
-        self.assertAlmostEqual(report["hydrostatic_pressure_bar"], 294.3, places=3)
+        self.assertAlmostEqual(
+            report["hydrostatic_pressure_bar"], expected, places=6
+        )
+        self.assertAlmostEqual(
+            report["hydrostatic_pressure_bar"], 294.3, places=3
+        )
         self.assertEqual(report["true_vertical_depth_m"], 2400)
         self.assertNotAlmostEqual(
             report["hydrostatic_pressure_bar"], 367.875, places=3
         )
 
     def test_tvd_exceeding_measured_depth_rejected(self):
-        with self.assertRaisesRegex(ValueError, "cannot exceed final measured depth"):
-            validate_well_data(self.make_well(final_depth_m=3000, tvd_m=3000.1))
+        with self.assertRaisesRegex(
+            ValueError, "cannot exceed final measured depth"
+        ):
+            validate_well_data(
+                self.make_well(final_depth_m=3000, tvd_m=3000.1)
+            )
 
     def test_negative_tvd_in_well_data_rejected(self):
         with self.assertRaisesRegex(ValueError, "True vertical depth"):
@@ -258,7 +268,6 @@ class TestPetroleumCalculator(unittest.TestCase):
         self.assertIn("g/cm³", formatted)
         self.assertAlmostEqual(pressure, 294.3, places=3)
 
-
     def test_none_well_name_rejected(self):
         with self.assertRaisesRegex(ValueError, "Well name must be text"):
             validate_well_data(self.make_well(well_name=None))
@@ -275,16 +284,17 @@ class TestPetroleumCalculator(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Operator must be text"):
             validate_well_data(self.make_well(operator=123))
 
-
-
     def test_none_well_data_object_rejected(self):
-        with self.assertRaisesRegex(ValueError, "Input must be a WellData object"):
+        with self.assertRaisesRegex(
+            ValueError, "Input must be a WellData object"
+        ):
             validate_well_data(None)
 
     def test_invalid_well_data_object_rejected(self):
-        with self.assertRaisesRegex(ValueError, "Input must be a WellData object"):
+        with self.assertRaisesRegex(
+            ValueError, "Input must be a WellData object"
+        ):
             validate_well_data({"well_name": "Taura-1"})
-
 
     def test_default_currency_is_ngn(self):
         well = self.make_well()
@@ -292,13 +302,17 @@ class TestPetroleumCalculator(unittest.TestCase):
 
     def test_usd_currency_accepted(self):
         well = self.make_well(currency_code="USD")
-        validate_well_data(well)
+        validated = validate_well_data(well)
+
+        self.assertEqual(validated.currency_code, "USD")
         self.assertEqual(well.currency_code, "USD")
 
     def test_lowercase_currency_normalized(self):
         well = self.make_well(currency_code="usd")
-        validate_well_data(well)
-        self.assertEqual(well.currency_code, "USD")
+        validated = validate_well_data(well)
+
+        self.assertEqual(validated.currency_code, "USD")
+        self.assertEqual(well.currency_code, "usd")
 
     def test_invalid_currency_name_rejected(self):
         with self.assertRaises(ValueError):
@@ -317,7 +331,53 @@ class TestPetroleumCalculator(unittest.TestCase):
         formatted = format_report(report)
         self.assertIn("Total drilling cost (USD)", formatted)
 
+    def test_validate_well_data_returns_cleaned_copy(self):
+        well = self.make_well(
+            well_name="  Taura-1  ",
+            operator="  DrillDoc Energy  ",
+            currency_code="ngn",
+        )
+
+        validated = validate_well_data(well)
+
+        self.assertIsNot(validated, well)
+        self.assertEqual(validated.well_name, "Taura-1")
+        self.assertEqual(validated.operator, "DrillDoc Energy")
+        self.assertEqual(validated.currency_code, "NGN")
+
+    def test_validate_well_data_does_not_mutate_original(self):
+        well = self.make_well(
+            well_name="  Taura-1  ",
+            operator="  DrillDoc Energy  ",
+            currency_code="usd",
+        )
+
+        validate_well_data(well)
+
+        self.assertEqual(well.well_name, "  Taura-1  ")
+        self.assertEqual(well.operator, "  DrillDoc Energy  ")
+        self.assertEqual(well.currency_code, "usd")
+
+    def test_extremely_large_integer_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_rop(10**10000, 20)
+
+    def test_rop_overflow_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_rop(1e308, 1e-308)
+
+    def test_total_production_overflow_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_total_production(1e308, 10**100)
+
+    def test_drilling_cost_overflow_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_drilling_cost(1e308, 10)
+
+    def test_hydrostatic_pressure_overflow_rejected(self):
+        with self.assertRaises(ValueError):
+            calculate_hydrostatic_pressure(1e308, 1e308)
+
+
 if __name__ == "__main__":
     unittest.main()
-    
-

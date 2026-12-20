@@ -69,8 +69,8 @@ Final measured depth	3,000 m	500 m interval
 Drilling time	20 hours	25 m/hr ROP
 Daily production rate	850 bbl/day	
 Production period	30 days	25,500 bbl
-Mud weight	1.2 g/cm³	
-True vertical depth	2,500 m	294.30 bar
+Mud weight	1.25 g/cm³	
+True vertical depth	2,400 m	294.30 bar
 Daily drilling cost	NGN 100,000	
 Drilling period	20 days	NGN 2,000,000
 

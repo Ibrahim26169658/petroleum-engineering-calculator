@@ -1,65 +1,54 @@
-PROJECT 01: PETROLEUM ENGINEERING CALCULATOR
-AUTOMATED TEST RESULTS
+PROJECT 01 — PETROLEUM ENGINEERING CALCULATOR
+FINAL VERIFICATION RESULTS
 =============================================
 
-1. TEST ENVIRONMENT
+Project version: 1.0.0
+Verification date: 2026-12-20
 
-Programming Language: Python
-Testing Framework: unittest
-Execution Environment: Google Colab
-Verification Date: 20 December 2026
-
-2. AUTOMATED UNIT TEST RESULTS
-
-Total Tests: 84
+AUTOMATED TESTS
+---------------
+Total tests: 84
 Passed: 84
 Failed: 0
 Errors: 0
+Status: PASSED
 
-FINAL STATUS: ALL 84 TESTS PASSED
+SOURCE VERIFICATION
+-------------------
+Python syntax: PASSED
+Source backup integrity: PASSED
+SHA256:
+1fa1a0d72eef5447d1b58aaec9526b94ef387bfe06c3697debddc759a3fdd078
 
-3. TEST EXECUTION COMMAND
+TEST FILE
+---------
+SHA256:
+d966ecbc6d2954c90582f23ac82c71d7697f4ebe1bb43d49d6ea92f26660889b
 
-python -m unittest -v test_calculator.py
+PACKAGE VERIFICATION
+--------------------
+Source distribution build: PASSED
+Wheel build: PASSED
+Wheel installation: PASSED
+Python import: PASSED
+Main entry point: PASSED
+Command-line execution: PASSED
 
-4. TEST COVERAGE
+SAMPLE CALCULATION
+------------------
+Well: Taura-1
+Drilling interval: 500.00 m
+Rate of penetration: 25.00 m/hr
+Total production: 25500.00 bbl
+Hydrostatic pressure: 294.30 bar
+Total drilling cost: NGN 2,000,000.00
 
-- Drilling interval calculations
-- Rate of Penetration (ROP)
-- Total production calculations
-- Drilling cost calculations
-- Hydrostatic pressure calculations
-- Input validation and error handling
-- Boundary conditions
-- Well data validation
-- Engineering report generation
-
-5. ADDITIONAL QUALITY CHECKS
-
-The following checks were recorded in an earlier verification
-dated 4 December 2026:
-
-- Ruff Linting: PASSED
-- Python Compilation: PASSED
-- Package Build: PASSED
-- GitHub Synchronization: VERIFIED
-
-These checks have not been re-run as part of the
-20 December 2026 test execution.
-
-6. VERIFICATION NOTE
-
-The 84 automated unit tests were executed using Python's
-unittest framework in Google Colab.
-
-The results confirm that all 84 tests passed with zero
-failures and zero errors in that execution.
-
-Re-run the tests after modifying the application or test
-files to verify the current project status.
+DISCLAIMER
+----------
+Educational petroleum engineering calculator.
+Not certified for operational or safety-critical
+engineering decisions. Independently verify all
+engineering inputs and results.
 
 =============================================
-Author: Ibrahim Adnan Aminu
-Institution: Bayero University Kano (BUK)
-Department: Petroleum Engineering
-Project Version: 1.0.0
+END OF VERIFICATION REPORT

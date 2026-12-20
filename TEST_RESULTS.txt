@@ -1,0 +1,65 @@
+PROJECT 01: PETROLEUM ENGINEERING CALCULATOR
+AUTOMATED TEST RESULTS
+=============================================
+
+1. TEST ENVIRONMENT
+
+Programming Language: Python
+Testing Framework: unittest
+Execution Environment: Google Colab
+Verification Date: 20 December 2026
+
+2. AUTOMATED UNIT TEST RESULTS
+
+Total Tests: 84
+Passed: 84
+Failed: 0
+Errors: 0
+
+FINAL STATUS: ALL 84 TESTS PASSED
+
+3. TEST EXECUTION COMMAND
+
+python -m unittest -v test_calculator.py
+
+4. TEST COVERAGE
+
+- Drilling interval calculations
+- Rate of Penetration (ROP)
+- Total production calculations
+- Drilling cost calculations
+- Hydrostatic pressure calculations
+- Input validation and error handling
+- Boundary conditions
+- Well data validation
+- Engineering report generation
+
+5. ADDITIONAL QUALITY CHECKS
+
+The following checks were recorded in an earlier verification
+dated 4 December 2026:
+
+- Ruff Linting: PASSED
+- Python Compilation: PASSED
+- Package Build: PASSED
+- GitHub Synchronization: VERIFIED
+
+These checks have not been re-run as part of the
+20 December 2026 test execution.
+
+6. VERIFICATION NOTE
+
+The 84 automated unit tests were executed using Python's
+unittest framework in Google Colab.
+
+The results confirm that all 84 tests passed with zero
+failures and zero errors in that execution.
+
+Re-run the tests after modifying the application or test
+files to verify the current project status.
+
+=============================================
+Author: Ibrahim Adnan Aminu
+Institution: Bayero University Kano (BUK)
+Department: Petroleum Engineering
+Project Version: 1.0.0
